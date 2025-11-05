@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arma Tu Ensaladazo - Ensaladazo!</title>
+    <link rel="stylesheet" href="CSS/styles-armarensaladazo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        /* Animation for selected items */
+        @keyframes bounce {
+            0%, 20%, 60%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            80% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .bounce {
+            animation: bounce 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="custom-salad-container">
+        <!-- Header Section -->
+        <section class="custom-header">
+            <div class="custom-header-content">
+                <div class="custom-icon">
+                    <i data-lucide="chef-hat" size="40"></i>
+                </div>
+                <h1 class="custom-title">¡Arma Tu Propio Ensaladazo! 🥗</h1>
+                <p class="custom-subtitle">¿Ninguna de nuestras ensaladas te convence? ¡Crea la tuya!</p>
+                <p class="custom-tagline">
+                    Mezcla y combina tus ingredientes favoritos para crear la ensalada perfecta. 
+                    Tú eliges cada detalle, nosotros la preparamos con todo el amor y frescura.
+                </p>
+            </div>
+        </section>
+
+        <!-- Builder Layout -->
+        <div class="builder-layout">
+            <!-- Left Column - Ingredients Selection -->
+            <div class="categories-section">
+                <div class="categories-header">
+                    <h2 class="categories-title">Elige tus ingredientes</h2>
+                    <div class="progress-indicator">
+                        <span>Tu selección:</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span id="selected-count">0/8</span>
+                    </div>
+                </div>
+
+                <!-- Categories Navigation -->
+                <div class="categories-nav">
+                    <button class="category-btn active" data-category="bases">
+                        <i data-lucide="leaf"></i>
+                        Bases Verdes
+                    </button>
+                    <button class="category-btn" data-category="proteins">
+                        <i data-lucide="egg"></i>
+                        Proteínas
+                    </button>
+                    <button class="category-btn" data-category="vegetables">
+                        <i data-lucide="carrot"></i>
+                        Vegetales
+                    </button>
+                    <button class="category-btn" data-category="toppings">
+                        <i data-lucide="nut"></i>
+                        Toppings
+                    </button>
+                    <button class="category-btn" data-category="dressings">
+                        <i data-lucide="droplets"></i>
+                        Aderezos
+                    </button>
+                </div>
+
+                <!-- Ingredients Grid -->
+                <div class="ingredients-grid" id="ingredients-grid">
+                    <!-- Ingredients will be loaded here dynamically -->
+                </div>
+            </div>
+
+            <!-- Right Column - Order Summary -->
+            <div class="summary-section">
+                <h3 class="summary-title">Tu Ensaladazo Personalizado</h3>
+                
+                <div class="salad-preview" id="salad-preview">
+                    <i data-lucide="salad" size="60"></i>
+                </div>
+
+                <div class="selected-ingredients" id="selected-ingredients">
+                    <div class="empty-state">
+                        <p style="text-align: center; color: var(--text-gray);">
+                            Selecciona ingredientes para ver tu ensalada
+                        </p>
+                    </div>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total:</span>
+                    <span class="total-price" id="total-price">$0.00</span>
+                </div>
+
+                <button class="add-to-cart-btn" id="add-to-cart-btn" disabled>
+                    <i data-lucide="shopping-cart"></i>
+                    Agregar al Carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="JavaScript/custom-salad-loader.js"></script>
+
+    <script src="JavaScript/Inicio.js"></script>
+
+</body>
+</html>
